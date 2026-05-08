@@ -1,5 +1,4 @@
-#include <iostream>
-using namespace  std;
+#include "DArrayTempalte.h"
 
 int main() {
 
@@ -9,21 +8,16 @@ int main() {
     cout << "Row: "; cin >> row; // 3
     cout << "Col: "; cin >> col; // 4
 
+    cout << "Address: " << a << endl;
     createMemory(a, row, col);
+    cout << "Address: " << a << endl;
 
+    srand(time(0));
+    randArray(a, row, col, -50, 50);
+    printArray(a, row, col);
 
-    //2 - робота з масивом
-    for (int i = 0; i < row; i++) {
-        for (int j = 0; j < col; j++) {
-            a[i][j] = rand()%10;
-            cout.width(5);
-            cout << a[i][j];
-        }
-        cout << endl;
-    }
-
-
-
+    destroyArray(a, row, col);
+    cout << "Address: " << a << endl;
 
     return 0;
 }

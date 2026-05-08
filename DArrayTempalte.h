@@ -48,3 +48,43 @@ void destroyArray(Type** &a, int& row, int& col) {
     a = nullptr;
     row = col = 0;
 }
+
+
+template <typename Type>
+void addrow(Type** &a, int &row, int col, int k) {
+    if (k < 0 || k > row) return;
+    Type**temp = new Type*[row + 1];
+    for (int i = 0; i < row + 1; i++) {
+        if (i < k)
+            temp [i] = a[i];
+        else if (i == k)
+            temp[i] = new Type[col] {0};
+        else {
+            temp[i] = a[i-1];
+        }
+    }
+    delete[]a;
+    a = temp;
+    row++;
+}
+
+template <typename Type>
+void addCol(Type**& a, int row, int& col, int k) {
+
+    if (k < 0 || k > col)return;
+    col++;
+
+    for (int i = 0; i < row; i++) {
+        Type* temp = new Type[col];
+        for (int j = 0; j < col; j++) {
+            if (j < k)
+                temp[j] = a[i][j];
+            else if (j == k)
+                temp[j] = 0;
+            else                temp[j] = a[i][j - 1];
+        }
+        delete[] a[i];
+        a[i] = temp;
+    }
+
+}
